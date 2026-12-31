@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmer, Video Editor for Events</title>
+<meta name="claude:search" content="Video editing portfolio of Ahmer for event planners and management agencies. Watch finished edits and event concept films, compare a colour grade, and put together an event brief.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--stage:#12132d;--panel:#1c1e43;--ink:#f5f3ff;--mute:#b7b5d6;--before:#ffb547;--during:#ff5c93;--after:#55d6e0;--line:#34366a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--stage);color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.name{font-family:'Bricolage Grotesque','Arial Narrow',sans-serif;line-height:1.05}
+h1{font-size:clamp(2.9rem,8.4vw,7rem);font-weight:800;font-stretch:80%;letter-spacing:-.015em;max-width:12ch}
+h2{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:750;font-stretch:85%}
+h3{font-size:1.2rem;font-weight:700}
+p{max-width:62ch;color:var(--mute)}
+a{color:inherit}
+.wrap{width:min(1200px,92%);margin:auto}
+section{padding:80px 0 0;scroll-margin-top:12px}
+.head{margin-bottom:32px}.head p{margin-top:12px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0}
+.name{font-size:1.7rem;font-weight:800;text-decoration:none}
+nav div{display:flex;gap:22px;flex-wrap:wrap}nav div a{text-decoration:none;color:var(--mute)}nav div a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--stage);border:0;border-radius:40px;padding:13px 26px;font:600 1rem 'Instrument Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+:focus-visible{outline:2px solid var(--after);outline-offset:3px}
+video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:28px 0 32px}
+.hero .side p{max-width:38ch;margin-bottom:20px}.hero .side{display:flex;flex-direction:column;align-items:flex-start}
+.stage{position:relative;--c:var(--before)}
+.screen{aspect-ratio:2.2;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 30px 120px -20px color-mix(in srgb,var(--c) 55%,transparent);transition:box-shadow .8s}
+.cues{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.cues button{background:none;border:0;border-top:3px solid var(--line);color:var(--mute);font:inherit;text-align:left;padding:12px 0;cursor:pointer}
+.cues strong{display:block;color:var(--ink);font-weight:600}
+.cues button[aria-pressed=true]{border-color:var(--c)}
+.row{display:flex;gap:20px;align-items:flex-start;margin-bottom:36px}
+.clip{flex:var(--r) 1 0;min-width:0}
+.clip button.v{display:block;width:100%;aspect-ratio:var(--r);border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;position:relative;background:#000}
+.clip button.v::after{content:"";position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M15 11l13 8-13 8z' fill='%2312132d'/%3E%3C/svg%3E");opacity:.92}
+.clip button.v:hover::after{background-color:var(--during)}
+.clip h3{margin-top:14px}.clip p{font-size:.95rem;margin-top:4px}
+.clip small{display:block;margin-top:6px;font-size:.85rem;color:var(--c,var(--after))}
+.phase{border-top:3px solid var(--c);padding-top:22px;margin-bottom:28px}
+.phase header{display:flex;gap:8px 32px;align-items:baseline;flex-wrap:wrap;margin-bottom:22px}
+.phase header h3{font-size:1.9rem;color:var(--c)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.ba{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+.ba video{position:absolute;inset:0}
+.ba #vb{clip-path:inset(0 50% 0 0);z-index:1}
+.ba i{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;z-index:2}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3}
+.ba:focus-within{outline:2px solid var(--after)}
+.ba span{position:absolute;top:10px;z-index:2;background:#000b;border-radius:20px;padding:2px 12px;font-size:.85rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:16px}
+.steps li::before{content:counter(s);display:block;font:800 2.4rem 'Bricolage Grotesque',sans-serif;color:var(--during)}
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--panel);border-radius:16px;padding:clamp(20px,4vw,40px)}
+label{display:block;font-weight:600;font-size:.95rem}
+input[type=text],input[type=date],select,textarea{width:100%;margin-top:6px;background:var(--stage);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit}
+.full{grid-column:1/-1}
+fieldset{border:0}legend{font-weight:600;font-size:.95rem;margin-bottom:8px}
+fieldset label{display:inline-flex;gap:8px;margin:0 18px 8px 0;font-weight:400}
+#out{white-space:pre-wrap;user-select:all;background:var(--stage);border-radius:8px;padding:16px;font-size:.95rem}
+footer{padding:56px 0 40px;font-size:.8rem;color:var(--mute)}footer p{font-size:.8rem;max-width:90ch;margin-top:8px}
+dialog{margin:auto;width:min(980px,94vw);max-height:92vh;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px}
+dialog::backdrop{background:#05061aee}
+dialog video{height:auto;max-height:64vh;object-fit:contain;margin:12px 0;border-radius:8px}
+@media(max-width:760px){
+ .row{flex-wrap:wrap;gap:24px 14px}.clip{flex:0 0 calc(50% - 7px)}.clip.wide{flex-basis:100%}
+ .grade,.brief{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.screen{aspect-ratio:4/3}
+ .cues span{display:none}section{padding-top:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="wrap">
+<nav><a class="name" href="#top">Ahmer</a><div><a href="#proof">Proof of work</a><a href="#events">Event films</a><a href="#contact">Book an edit</a></div></nav>
+
+<header id="top">
+<div class="hero"><h1>Your event, cut to be remembered.</h1>
+<div class="side"><p>I’m Ahmer, a video editor for event planners and management agencies. I make the invitation, the films on the big screen and the recap people share afterwards.</p><a class="btn" href="#proof">Watch my work</a></div></div>
+<div class="stage" id="stage">
+<div class="screen"><video id="hero" muted playsinline autoplay></video></div>
+<div class="cues" id="cues">
+<button style="--c:var(--before)"><strong>Before the event</strong><span>Fill the room</span></button>
+<button style="--c:var(--during)"><strong>On the night</strong><span>Own the screen</span></button>
+<button style="--c:var(--after)"><strong>After the lights</strong><span>Keep them talking</span></button>
+</div></div>
+</header>
+
+<main>
+<section id="proof"><div class="head"><h2>Proof of work</h2><p>Six finished edits. Select any film to watch it full size.</p></div><div id="proofRows"></div>
+<div class="grade">
+<div><div class="ba"><video id="va" muted loop playsinline data-src="v/after.mp4" poster="v/after.jpg"></video><video id="vb" muted loop playsinline data-src="v/before.mp4" poster="v/before.jpg"></video><i></i><span style="left:10px">Before</span><span style="right:10px">After</span><input type="range" id="range" min="0" max="100" value="50" aria-label="Compare footage before and after grading"></div><h3 style="margin-top:14px">Drag to see the grade</h3><p>Flat camera footage on the left, finished colour on the right. Venue lighting is rarely kind, so every film gets this pass.</p></div>
+</div></section>
+
+<section id="events"><div class="head"><h2>Films for every part of your event</h2><p>Concept films showing what I can make for your calendar. The event names and dates are invented.</p></div><div id="phases"></div></section>
+
+<section><div class="head"><h2>How we work</h2></div>
+<ol class="steps">
+<li><h3>Brief</h3><p>You share the event, the audience, your brand kit and where each film will play.</p></li>
+<li><h3>First cut</h3><p>I shape the story, pacing and titles and send you a preview.</p></li>
+<li><h3>Revisions</h3><p>You mark what to change. I tighten the cut and finish the colour.</p></li>
+<li><h3>Delivery</h3><p>You get files sized for the venue screen, the website and vertical feeds.</p></li>
+</ol></section>
+
+<section id="contact"><div class="head"><h2>Have a date? Let’s cut it.</h2><p>Fill in the basics, copy your brief and send it to me.</p></div>
+<form class="brief" id="form">
+<label>Your name or agency<input type="text" id="who" autocomplete="organization"></label>
+<label>Event date<input type="date" id="date"></label>
+<label class="full">Type of event<select id="type"><option>Corporate conference</option><option>Wedding</option><option>Concert or festival</option><option>Product launch</option><option>Gala or awards night</option><option>Something else</option></select></label>
+<fieldset class="full"><legend>What you need</legend><label><input type="checkbox" name="need" value="Invitation or teaser"> Invitation or teaser</label><label><input type="checkbox" name="need" value="Screen content"> Screen content</label><label><input type="checkbox" name="need" value="Recap film"> Recap film</label><label><input type="checkbox" name="need" value="Social reels"> Social reels</label></fieldset>
+<label class="full">Anything else<textarea id="notes" rows="3"></textarea></label>
+<div class="full"><button class="btn" type="submit" id="send">Copy my brief</button></div>
+<div class="full" id="result" hidden><p id="status" role="status" style="margin-bottom:10px"></p><div id="out"></div></div>
+</form></section>
+</main>
+
+<footer><strong>Ahmer, video editor</strong>
+<p>Some films are concept and practice edits built from openly licensed media. Old Roofs photo by <a href="https://www.flickr.com/photos/danielbuechele/">danielbuechele</a> and dahlia photo by <a href="https://www.flickr.com/photos/vultilion/">vultilion</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). Produce, bottle, car and grading footage: <a href="https://github.com/intel-iot-devkit/sample-videos">Intel IoT DevKit sample videos</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). All cropped, graded and animated. Rocket photo: SpaceX. Café photo: Rachel Michetti (CC0). Cat photo: Stefan van der Walt (CC0).</p></footer>
+</div>
+<dialog id="box" aria-labelledby="mt"><button class="btn ghost" id="close">Close</button><video id="player" controls playsinline loop></video><h3 id="mt"></h3><p id="md"></p></dialog>
+
+<script>
+/* Add your contact details here. They then appear with the brief. */
+const CONTACT={email:"",phone:""};
+
+const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* file, ratio, title, caption, use */
+const PROOF=[
+[["brand",16/9,"Haven and Co","One brand, many beats. City lights, day one and three words that move: make, move, share.","Brand film for openings and sponsor loops"],
+ ["launch",960/608,"Rise","Hold your breath on the launch pad, then let the whole room lift.","Countdown and reveal film"]],
+[["product",4/5,"Pure, then slow mornings","Small batch, cold pressed, and worth waking up for.","Sponsor and product spot"],
+ ["reels",9/16,"Stop the scroll","A cat’s stare, a fresh pick and a 6 AM tease. Hooks that earn the next second.","Vertical reels"],
+ ["story",16/9,"One more look","Old roofs, a flower up close and a moon over the hills, told as one unhurried story.","Scene-setting story film"]],
+[["grade",16/9,"Bring the colour back","The same shots, before and after. Watch the pineapple wake up.","Colour correction and grading"]]];
+const PHASES=[
+["Before the event","var(--before)","Invitations and teasers that get the date into diaries and the tickets moving.",
+ [["vows",4/5,"Amara & Sam","Two names, one date. Save it.","Wedding save-the-date"],
+  ["summit",16/9,"Future Summit","The stage lights are on. Your seat is waiting.","Conference announcement"],
+  ["nights",9/16,"Neon Nights","One night only. Don’t be the friend who hears about it.","Ticket reel"],
+  ["drop",1,"Drop Day","Ready? Friday changes things.","Launch countdown"]]],
+["On the night","var(--during)","Openers and walk-in loops that make a big screen feel like part of the show.",
+ [["city",9/16,"City Pulse","The room fills, the lights streak, the night begins.","Walk-in loop"],
+  ["lift",16/9,"Lift Off","Quiet on the pad. Then everyone looks up.","Show opener"],
+  ["golden",16/9,"Golden Hour","Warm light for the moment guests find their seats.","Dinner backdrop"],
+  ["tide",16/9,"Tide","Slow water, soft gold, room to talk.","Ambient screen loop"]]],
+["After the lights","var(--after)","Recaps and behind-the-scenes cuts that keep your event working after it ends.",
+ [["studio",4/5,"Make, move, share","The crew’s day in three words.","Behind-the-scenes post"],
+  ["build",16/9,"Day one to done","Every build has a moment when it finally works.","Setup recap"],
+  ["rush",9/16,"Morning Rush","Doors open, first pour, go.","Day-two teaser"],
+  ["arrive",16/9,"Arrivals","They pulled up. The evening was on.","Guest arrival montage"]]]];
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+ if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!still&&!$('box').open)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'80px'});
+
+function clip([f,r,title,cap,use]){
+ r=Math.max(r,.75); /* very tall films are cropped in tiles; the player shows the full frame */
+ const d=document.createElement('article');d.className='clip'+(r>1.2?' wide':'');d.style.setProperty('--r',r);
+ d.innerHTML=`<button class="v" type="button" aria-label="Watch ${title}"><video muted loop playsinline preload="none" poster="v/${f}.jpg" data-src="v/${f}.mp4"></video></button><h3>${title}</h3><p>${cap}</p><small>${use}</small>`;
+ io.observe(d.querySelector('video'));
+ d.querySelector('button').onclick=()=>{
+  document.querySelectorAll('video').forEach(v=>v.pause());
+  $('player').poster=`v/${f}.jpg`;$('player').src=`v/${f}.mp4`;$('mt').textContent=title;$('md').textContent=cap+' '+use+'.';
+  $('box').showModal();$('player').play().catch(()=>{})};
+ return d;
+}
+function row(items){const r=document.createElement('div');r.className='row';items.forEach(i=>r.append(clip(i)));return r}
+PROOF.slice(0,2).forEach(r=>$('proofRows').append(row(r)));
+document.querySelector('.grade').prepend(clip(PROOF[2][0]));
+PHASES.forEach(([name,c,text,items])=>{const d=document.createElement('div');d.className='phase';d.style.setProperty('--c',c);
+ d.innerHTML=`<header><h3>${name}</h3><p>${text}</p></header>`;d.append(row(items));$('phases').append(d)});
+
+$('close').onclick=()=>$('box').close();
+$('box').onclose=()=>{$('player').pause();$('player').removeAttribute('src');
+ if(!still)document.querySelectorAll('video:not(#player)').forEach(v=>{const b=v.getBoundingClientRect();if(v.src&&b.bottom>0&&b.top<innerHeight)v.play().catch(()=>{})})};
+io.observe($('va'));io.observe($('vb'));
+$('va').ontimeupdate=()=>{if(Math.abs($('va').currentTime-$('vb').currentTime)>.12)$('vb').currentTime=$('va').currentTime};
+$('range').oninput=e=>{const v=e.target.value;$('vb').style.clipPath=`inset(0 ${100-v}% 0 0)`;document.querySelector('.ba i').style.left=v+'%'};
+
+/* hero screen: one cue per phase, advances when a film ends */
+const CUES=[["summit","var(--before)"],["lift","var(--during)"],["brand","var(--after)"]],btns=[...$('cues').children];let at=0;
+function cue(n){at=n;const [f,c]=CUES[n],h=$('hero');h.poster=`v/${f}.jpg`;h.src=`v/${f}.mp4`;$('stage').style.setProperty('--c',c);
+ btns.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));if(!still)h.play().catch(()=>{})}
+btns.forEach((b,i)=>b.onclick=()=>cue(i));$('hero').onended=()=>cue((at+1)%3);cue(0);
+
+$('form').onsubmit=e=>{e.preventDefault();
+ const need=[...document.querySelectorAll('[name=need]:checked')].map(n=>n.value).join(', ')||'Not sure yet';
+ const text=`Hi Ahmer,\n\nFrom: ${$('who').value||'-'}\nEvent: ${$('type').value}\nDate: ${$('date').value||'To be confirmed'}\nWe need: ${need}\nNotes: ${$('notes').value||'-'}`;
+ $('out').textContent=text;$('result').hidden=false;
+ const to=[CONTACT.email,CONTACT.phone].filter(Boolean).join(' or '),end=to?` Send it to ${to}.`:' Send it to Ahmer.';
+ const done=m=>$('status').textContent=m+end;
+ try{navigator.clipboard.writeText(text).then(()=>done('Brief copied.'),()=>done('Select the text below and copy it.'))}catch{done('Select the text below and copy it.')}
+};
+</script>
+</body></html>
